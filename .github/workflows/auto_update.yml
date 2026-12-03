@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      prioritize_403:
+        description: "List 403 links first, followed by 200 links"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -17,6 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GIT_DEFAULT_HASH: sha256
+      DEFAULT_PRIORITIZE_403: "true" # Change to "false" to list 200 links first on scheduled runs
 
     steps:
       - name: Checkout repository
@@ -34,20 +40,38 @@ jobs:
         run: python web_request_code.py
 
       - name: Update links and timestamps in README.md
+        env:
+          INPUT_PRIORITIZE_403: ${{ inputs.prioritize_403 }}
         run: |
           python - << 'EOF'
+          import os
           import re
           from datetime import datetime, timedelta, timezone
           from pathlib import Path
 
           INTERVAL_MINUTES = 15
 
+          raw_flag = os.getenv("INPUT_PRIORITIZE_403") or os.getenv("DEFAULT_PRIORITIZE_403", "true")
+          prioritize_403 = raw_flag.strip().lower() == "true"
+
           readme = Path("README.md")
           raw = Path("links.txt").read_text(encoding="utf-8")
 
-          urls = re.findall(r"(?:found at:|link\s*\d+\s*=)\s*(https?://\S+)", raw)
-          if urls:
-              links_text = "\n".join(f"- link {i} = [{url}]({url})" for i, url in enumerate(urls, start=1))
+          # Map each URL to its HTTP status code from links.txt
+          status_map = dict(re.findall(r"(https?://\S+?):\s*(\d{3})", raw))
+
+          # Grab matched URLs without duplicates
+          found_urls = list(dict.fromkeys(
+              re.findall(r"(?:found at:|link\s*\d+\s*=)\s*(https?://\S+)", raw)
+          ))
+
+          links_403 = [u for u in found_urls if status_map.get(u) == "403"]
+          links_200 = [u for u in found_urls if status_map.get(u) != "403"]
+
+          ordered_urls = (links_403 + links_200) if prioritize_403 else (links_200 + links_403)
+
+          if ordered_urls:
+              links_text = "\n".join(f"- link {i} = [{url}]({url})" for i, url in enumerate(ordered_urls, start=1))
           else:
               links_text = "No active links found."
 
