@@ -1,12 +1,9 @@
-# NetMirror-Url-Provider
-Official NetMirror link resolver and locally runnable source code demonstrating its discovery mechanism.
-
-
-
-
+<h1>
+  <img src="./download.jpg" alt="NetMirror Icon" height="32" align="absmiddle" />
+  NetMirror-Url-Provider
+  
+</h1>
 <br>
-# NetMirror-Url-Provider
-
 Official NetMirror link resolver and locally runnable source code demonstrating its discovery mechanism.
 
 <!-- LINKS:START -->
