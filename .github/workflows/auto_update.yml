@@ -1,0 +1,60 @@
+name: Auto Update Links
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-links
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run web_request_code.py
+        run: python web_request_code.py
+
+      - name: Update specific lines in README.md from links.txt
+        run: |
+          python - << 'EOF'
+          import re
+          from pathlib import Path
+
+          readme = Path("README.md")
+          links = Path("links.txt").read_text(encoding="utf-8").strip()
+          block = f"<!-- LINKS:START -->\n```text\n{links}\n```\n<!-- LINKS:END -->"
+
+          content = readme.read_text(encoding="utf-8")
+          pattern = r"<!-- LINKS:START -->.*?<!-- LINKS:END -->"
+          if re.search(pattern, content, flags=re.DOTALL):
+              updated = re.sub(pattern, lambda _: block, content, flags=re.DOTALL)
+          else:
+              updated = content.rstrip() + "\n\n" + block + "\n"
+
+          readme.write_text(updated, encoding="utf-8")
+          EOF
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add links.txt README.md
+          git diff --staged --quiet || git commit -m "Auto-update links"
+          git push
