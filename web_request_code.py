@@ -75,7 +75,7 @@ with filepath.open("w", encoding="utf-8") as file:
             ui_text = soup.get_text(separator="\n", strip=True)
             print(ui_text)
             file.write(ui_text)
-            if "Sign in to access Unlimited Entertainment" in ui_text or "NetMirror" in ui_text:
+            if "Sign in to access Unlimited Entertainment.lower()" in ui_text or "NetMirror.lower()" in ui_text or "just a moment" in ui_text.lower():
                 file.write("found at: "+key+"\n")
                 file.write("------------------------------------------------------------\n")
             
