@@ -21,8 +21,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -42,7 +40,7 @@ jobs:
           from datetime import datetime, timedelta, timezone
           from pathlib import Path
 
-          INTERVAL_MINUTES = 15  # Match this to your cron interval (e.g., 15 for */15)
+          INTERVAL_MINUTES = 15
 
           readme = Path("README.md")
           raw = Path("links.txt").read_text(encoding="utf-8")
@@ -81,3 +79,11 @@ jobs:
 
           readme.write_text(content, encoding="utf-8")
           EOF
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add links.txt README.md
+          git diff --staged --quiet || git commit -m "Auto-update links"
+          git push
