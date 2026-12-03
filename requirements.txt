@@ -1,2 +1,2 @@
 requests
-beautfulSoup4
+beautifulsoup4
