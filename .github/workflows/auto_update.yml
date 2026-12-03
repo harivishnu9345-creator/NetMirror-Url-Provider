@@ -31,31 +31,49 @@ jobs:
       - name: Run web_request_code.py
         run: python web_request_code.py
 
-      - - name: Update specific lines in README.md from links.txt
+      - name: Update links and timestamps in README.md
         run: |
           python - << 'EOF'
           import re
+          from datetime import datetime, timedelta, timezone
           from pathlib import Path
+
+          INTERVAL_MINUTES = 15  # Match this to your cron interval (e.g., 15 for */15)
 
           readme = Path("README.md")
           raw = Path("links.txt").read_text(encoding="utf-8")
 
-          # Grabs URLs written as either "found at: https://..." or "link 1 = https://..."
           urls = re.findall(r"(?:found at:|link\s*\d+\s*=)\s*(https?://\S+)", raw)
-
           if urls:
-              formatted = "\n".join(f"- link {i} = [{url}]({url})" for i, url in enumerate(urls, start=1))
+              links_text = "\n".join(f"- link {i} = [{url}]({url})" for i, url in enumerate(urls, start=1))
           else:
-              formatted = "No active links found."
+              links_text = "No active links found."
 
-          block = f"<!-- LINKS:START -->\n{formatted}\n<!-- LINKS:END -->"
+          ist = timezone(timedelta(hours=5, minutes=30))
+          now_ist = datetime.now(ist)
+          minutes_to_next = INTERVAL_MINUTES - (now_ist.minute % INTERVAL_MINUTES)
+          next_ist = (now_ist + timedelta(minutes=minutes_to_next)).replace(second=0, microsecond=0)
+
+          time_block = (
+              "<!-- TIME:START -->\n"
+              f"**Last updated:** {now_ist.strftime('%d %b %Y, %I:%M %p IST')} "
+              f"({now_ist.astimezone(timezone.utc).strftime('%H:%M UTC')})  \n"
+              f"**Next scheduled update (approx.):** {next_ist.strftime('%d %b %Y, %I:%M %p IST')} "
+              f"({next_ist.astimezone(timezone.utc).strftime('%H:%M UTC')})\n"
+              "<!-- TIME:END -->"
+          )
+
+          links_block = f"<!-- LINKS:START -->\n{links_text}\n<!-- LINKS:END -->"
+
+          def replace_block(text, start_tag, end_tag, new_block):
+              pattern = rf"{re.escape(start_tag)}.*?{re.escape(end_tag)}"
+              if re.search(pattern, text, flags=re.DOTALL):
+                  return re.sub(pattern, lambda _: new_block, text, flags=re.DOTALL)
+              return text.rstrip() + "\n\n" + new_block + "\n"
 
           content = readme.read_text(encoding="utf-8")
-          pattern = r"<!-- LINKS:START -->.*?<!-- LINKS:END -->"
-          if re.search(pattern, content, flags=re.DOTALL):
-              updated = re.sub(pattern, lambda _: block, content, flags=re.DOTALL)
-          else:
-              updated = content.rstrip() + "\n\n" + block + "\n"
+          content = replace_block(content, "<!-- TIME:START -->", "<!-- TIME:END -->", time_block)
+          content = replace_block(content, "<!-- LINKS:START -->", "<!-- LINKS:END -->", links_block)
 
-          readme.write_text(updated, encoding="utf-8")
+          readme.write_text(content, encoding="utf-8")
           EOF
