@@ -6,12 +6,14 @@
 <br>
 Official NetMirror link resolver and locally runnable source code demonstrating its discovery mechanism.
 
+## 🔗 Links
+[![Auto Update Links](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider/actions/workflows/auto_update.yml/badge.svg)](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider/actions/workflows/auto_update.yml)
+
+<!-- TIME:START -->
+<!-- TIME:END -->
+
 <!-- LINKS:START -->
 <!-- LINKS:END -->
-
-
-
-
 ## 🔗 connect with me
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/harivishnu-s-624265370/)
