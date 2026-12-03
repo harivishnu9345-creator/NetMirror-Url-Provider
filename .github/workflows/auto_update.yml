@@ -31,15 +31,24 @@ jobs:
       - name: Run web_request_code.py
         run: python web_request_code.py
 
-      - name: Update specific lines in README.md from links.txt
+      - - name: Update specific lines in README.md from links.txt
         run: |
           python - << 'EOF'
           import re
           from pathlib import Path
 
           readme = Path("README.md")
-          links = Path("links.txt").read_text(encoding="utf-8").strip()
-          block = f"<!-- LINKS:START -->\n```text\n{links}\n```\n<!-- LINKS:END -->"
+          raw = Path("links.txt").read_text(encoding="utf-8")
+
+          # Grabs URLs written as either "found at: https://..." or "link 1 = https://..."
+          urls = re.findall(r"(?:found at:|link\s*\d+\s*=)\s*(https?://\S+)", raw)
+
+          if urls:
+              formatted = "\n".join(f"- link {i} = [{url}]({url})" for i, url in enumerate(urls, start=1))
+          else:
+              formatted = "No active links found."
+
+          block = f"<!-- LINKS:START -->\n{formatted}\n<!-- LINKS:END -->"
 
           content = readme.read_text(encoding="utf-8")
           pattern = r"<!-- LINKS:START -->.*?<!-- LINKS:END -->"
@@ -50,11 +59,3 @@ jobs:
 
           readme.write_text(updated, encoding="utf-8")
           EOF
-
-      - name: Commit and push changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add links.txt README.md
-          git diff --staged --quiet || git commit -m "Auto-update links"
-          git push
