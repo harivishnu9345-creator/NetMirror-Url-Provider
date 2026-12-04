@@ -10,13 +10,13 @@ Official NetMirror link resolver and locally runnable source code demonstrating 
 [![Auto Update Links](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider/actions/workflows/auto_update.yml/badge.svg)](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider/actions/workflows/auto_update.yml)
 
 <!-- TIME:START -->
-**Last updated:** 04 Dec 2026, 03:17 PM IST (09:47 UTC)  
-**Next scheduled update (approx.):** 04 Dec 2026, 03:32 PM IST (10:02 UTC)
+**Last updated:** 04 Dec 2026, 03:27 PM IST (09:57 UTC)  
+**Next scheduled update (approx.):** 04 Dec 2026, 03:30 PM IST (10:00 UTC)
 <!-- TIME:END -->
 
 <!-- LINKS:START -->
-- link 1 = [https://net52.cc](https://net52.cc)
-- link 2 = [https://net89.cc](https://net89.cc)
+- link 1 = [https://net11.cc](https://net11.cc)
+- link 2 = [https://net77.cc](https://net77.cc)
 - link 3 = [https://net12.cc](https://net12.cc)
 - link 4 = [https://net78.cc](https://net78.cc)
 - link 5 = [https://net79.cc](https://net79.cc)
