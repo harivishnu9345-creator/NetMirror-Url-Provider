@@ -1,8 +1,6 @@
 name: Auto Update Links
 
 on:
-  schedule:
-    - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
     inputs:
       prioritize_403:
@@ -49,7 +47,7 @@ jobs:
           from datetime import datetime, timedelta, timezone
           from pathlib import Path
 
-          CRON_MINUTES = [2, 17, 32, 47]  # Keep matched with the cron minutes above
+          CRON_MINUTES = [0, 15, 30, 45] # Keep matched with the cron minutes above
 
           raw_flag = os.getenv("INPUT_PRIORITIZE_403") or os.getenv("DEFAULT_PRIORITIZE_403", "true")
           prioritize_403 = raw_flag.strip().lower() == "true"
