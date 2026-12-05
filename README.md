@@ -10,8 +10,8 @@ Official NetMirror link resolver and locally runnable source code demonstrating 
 [![Auto Update Links](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider/actions/workflows/auto_update.yml/badge.svg)](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider/actions/workflows/auto_update.yml)
 
 <!-- TIME:START -->
-**Last updated:** 04 Dec 2026, 03:27 PM IST (09:57 UTC)  
-**Next scheduled update (approx.):** 04 Dec 2026, 03:30 PM IST (10:00 UTC)
+**Last updated:** 05 Dec 2026, 10:32 AM IST (05:02 UTC)  
+**Next scheduled update (approx.):** 05 Dec 2026, 10:45 AM IST (05:15 UTC)
 <!-- TIME:END -->
 
 <!-- LINKS:START -->
