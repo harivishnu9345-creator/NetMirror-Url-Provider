@@ -5,6 +5,7 @@
 </h1>
 <br>
 Official NetMirror link resolver and locally runnable source code demonstrating its discovery mechanism.
+auto-updated working NetMirror domains, live mirror status, checked every 15 minutes
 
 ## 🔗 Links
 [![Auto Update Links](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider/actions/workflows/auto_update.yml/badge.svg)](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider/actions/workflows/auto_update.yml)
