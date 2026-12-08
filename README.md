@@ -25,7 +25,10 @@ auto-updated working NetMirror domains, live mirror status, checked every 15 min
 
 **Windows (Command Prompt) / macOS / Linux:**
 ```bash
-git clone [https://github.com/harivishnu9345-creator/NetMirror-Url-Provider.git](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider.git) && cd NetMirror-Url-Provider && pip install -r requirements.txt && python local_scanner.py
+git clone https://github.com/harivishnu9345-creator/NetMirror-Url-Provider.git
+cd NetMirror-Url-Provider
+pip install -r requirements.txt
+python local_scanner.py
 ```
 # 💻 Run Locally (One-Command Quick Start)
 
