@@ -22,6 +22,17 @@ auto-updated working NetMirror domains, live mirror status, checked every 15 min
 - link 4 = [https://net78.cc](https://net78.cc)
 - link 5 = [https://net79.cc](https://net79.cc)
 <!-- LINKS:END -->
+
+**Windows (Command Prompt) / macOS / Linux:**
+```bash
+git clone [https://github.com/harivishnu9345-creator/NetMirror-Url-Provider.git](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider.git) && cd NetMirror-Url-Provider && pip install -r requirements.txt && python local_scanner.py
+```
+# 💻 Run Locally (One-Command Quick Start)
+
+Want to scan domains directly from your own IP with an interactive `tqdm` progress bar (useful when cloud datacenter IPs hit Cloudflare challenges)? Run a single command to clone, install dependencies, scan `net1.cc`–`net999.cc`, and print the results:
+
+
+
 ## 🔗 connect with me
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/harivishnu-s-624265370/)
