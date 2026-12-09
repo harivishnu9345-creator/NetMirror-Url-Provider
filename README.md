@@ -4,7 +4,7 @@
   
 </h1>
 <br>
-Official NetMirror link resolver and locally runnable source code demonstrating its discovery mechanism.
+NetMirror link resolver and locally runnable source code demonstrating its discovery mechanism.
 auto-updated working NetMirror domains, live mirror status, checked every 15 minutes
 
 ## 🔗 Links
