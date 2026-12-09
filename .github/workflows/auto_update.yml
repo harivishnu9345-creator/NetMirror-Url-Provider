@@ -47,7 +47,8 @@ jobs:
           from datetime import datetime, timedelta, timezone
           from pathlib import Path
 
-          CRON_MINUTES = [0, 15, 30, 45] # Keep matched with the cron minutes above
+          DAILY_HOUR_UTC = 5    # Match cron-job.org: 05:00 UTC (10:30 AM IST)
+          DAILY_MINUTE_UTC = 0
 
           raw_flag = os.getenv("INPUT_PRIORITIZE_403") or os.getenv("DEFAULT_PRIORITIZE_403", "true")
           prioritize_403 = raw_flag.strip().lower() == "true"
@@ -77,11 +78,9 @@ jobs:
           now_utc = datetime.now(timezone.utc)
           now_ist = now_utc.astimezone(ist)
 
-          next_minute = next((m for m in CRON_MINUTES if m > now_utc.minute), None)
-          if next_minute is not None:
-              next_utc = now_utc.replace(minute=next_minute, second=0, microsecond=0)
-          else:
-              next_utc = (now_utc + timedelta(hours=1)).replace(minute=CRON_MINUTES[0], second=0, microsecond=0)
+          next_utc = now_utc.replace(hour=DAILY_HOUR_UTC, minute=DAILY_MINUTE_UTC, second=0, microsecond=0)
+          if next_utc <= now_utc:
+              next_utc += timedelta(days=1)
           next_ist = next_utc.astimezone(ist)
 
           time_block = (
