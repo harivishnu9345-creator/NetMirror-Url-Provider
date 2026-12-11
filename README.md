@@ -11,8 +11,8 @@ auto-updated working NetMirror domains, live mirror status, checked every 15 min
 [![Auto Update Links](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider/actions/workflows/auto_update.yml/badge.svg)](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider/actions/workflows/auto_update.yml)
 
 <!-- TIME:START -->
-**Last updated:** 10 Dec 2026, 10:32 AM IST (05:02 UTC)  
-**Next scheduled update (approx.):** 11 Dec 2026, 10:30 AM IST (05:00 UTC)
+**Last updated:** 11 Dec 2026, 10:32 AM IST (05:02 UTC)  
+**Next scheduled update (approx.):** 12 Dec 2026, 10:30 AM IST (05:00 UTC)
 <!-- TIME:END -->
 
 <!-- LINKS:START -->
