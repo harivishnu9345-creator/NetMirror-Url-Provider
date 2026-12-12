@@ -11,13 +11,13 @@ auto-updated working NetMirror domains, live mirror status, checked every 15 min
 [![Auto Update Links](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider/actions/workflows/auto_update.yml/badge.svg)](https://github.com/harivishnu9345-creator/NetMirror-Url-Provider/actions/workflows/auto_update.yml)
 
 <!-- TIME:START -->
-**Last updated:** 11 Dec 2026, 10:32 AM IST (05:02 UTC)  
-**Next scheduled update (approx.):** 12 Dec 2026, 10:30 AM IST (05:00 UTC)
+**Last updated:** 12 Dec 2026, 10:32 AM IST (05:02 UTC)  
+**Next scheduled update (approx.):** 13 Dec 2026, 10:30 AM IST (05:00 UTC)
 <!-- TIME:END -->
 
 <!-- LINKS:START -->
-- link 1 = [https://net11.cc](https://net11.cc)
-- link 2 = [https://net77.cc](https://net77.cc)
+- link 1 = [https://net52.cc](https://net52.cc)
+- link 2 = [https://net89.cc](https://net89.cc)
 - link 3 = [https://net12.cc](https://net12.cc)
 - link 4 = [https://net78.cc](https://net78.cc)
 - link 5 = [https://net79.cc](https://net79.cc)
